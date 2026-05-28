@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IJOOZ — Franchise Opportunity 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --cream:      #F2EBD8;
+      --cream-card: #EAE0C8;
+      --cream-deep: #E0D5BE;
+      --cream-line: #D2C5A8;
+      --orange:     #EF6820;
+      --orange-drk: #D55C15;
+      --orange-pale:rgba(239,104,32,0.10);
+      --orange-mid: rgba(239,104,32,0.20);
+      --ink:        #131110;
+      --ink-mid:    #3C3028;
+      --ink-soft:   #7A6E5C;
+      --ff: 'Barlow', -apple-system, sans-serif;
+      --r-sm:4px; --r-md:12px; --r-lg:20px; --r-xl:28px; --r-2xl:40px; --r-pill:9999px;
+      --gap:10px; --sec:96px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--cream);color:var(--ink);font-family:var(--ff);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:200;height:68px;padding:0 48px;background:var(--cream);border-bottom:1px solid var(--cream-line);display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+    .nav-logo{height:28px;width:auto;display:block}
+    .nav-right{display:flex;align-items:center;gap:2px}
+    .nav-links{display:flex;align-items:center;gap:2px;margin-right:16px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:none;padding:7px 12px;border-radius:var(--r-sm);transition:color .12s;white-space:nowrap}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .lang-wrap{position:relative}
+    .lang-btn{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--cream-line);border-radius:var(--r-sm);padding:6px 12px;font-family:var(--ff);font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:border-color .12s}
+    .lang-btn:hover{border-color:var(--cream-deep);color:var(--ink)}
+    .lang-btn .chev{transition:transform .12s}
+    .lang-wrap.open .lang-btn .chev{transform:rotate(180deg)}
+    .lang-drop{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--cream);border:1px solid var(--cream-line);border-radius:var(--r-md);min-width:185px;overflow:hidden;box-shadow:0 8px 32px rgba(19,17,16,.12)}
+    .lang-wrap.open .lang-drop{display:block}
+    .lang-opt{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:14px;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:background .1s}
+    .lang-opt:hover{background:var(--cream-card);color:var(--ink)}
+    .lang-opt.active{color:var(--orange);font-weight:600}
+
+    /* BUTTONS */
+    .btn-orange{background:var(--orange);color:#fff;border:none;border-radius:var(--r-pill);padding:12px 24px;font-family:var(--ff);font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .12s;line-height:1}
+    .btn-orange:hover{background:var(--orange-drk)}
+    .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--cream-line);border-radius:var(--r-pill);padding:12px 24px;font-family:var(--ff);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:border-color .12s;line-height:1}
+    .btn-ghost:hover{border-color:var(--ink-soft)}
+    .btn-ghost-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-pill);padding:12px 24px;font-family:var(--ff);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:border-color .12s;line-height:1}
+    .btn-ghost-w:hover{border-color:rgba(255,255,255,.7)}
+    .btn-cream-lg{background:var(--cream);color:var(--ink);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-pill);padding:14px 28px;font-family:var(--ff);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .12s;line-height:1}
+    .btn-cream-lg:hover{background:rgba(242,235,216,.9)}
+
+    /* HERO */
+    .hero{min-height:calc(100svh - 68px);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+    .hero-left{padding:72px 56px 72px 48px;display:flex;flex-direction:column;justify-content:center}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--orange-pale);border:1px solid var(--orange-mid);border-radius:var(--r-pill);padding:6px 16px;margin-bottom:36px;align-self:flex-start}
+    .hero-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .hero-tag span{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.4px;text-transform:uppercase}
+    .hero-h1{font-family:var(--ff);font-weight:900;font-style:italic;font-size:clamp(52px,5.5vw,80px);line-height:.95;letter-spacing:-2.5px;color:var(--ink);margin-bottom:28px;text-wrap:balance}
+    .hero-h1 em{font-style:normal;color:var(--orange)}
+    .hero-body{font-size:16px;line-height:1.75;color:var(--ink-soft);max-width:480px;margin-bottom:40px;text-wrap:pretty}
+    .hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .hero-divider{width:48px;height:3px;background:var(--orange);border-radius:2px;margin:36px 0}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:28px;align-self:flex-start}
+    .hero-stat-n{font-family:var(--ff);font-weight:900;font-size:28px;line-height:1;letter-spacing:-1px;color:var(--ink)}
+    .hero-stat-n em{color:var(--orange);font-style:normal}
+    .hero-stat-l{font-size:11px;color:var(--ink-soft);font-weight:500;margin-top:3px}
+    .hero-image{position:relative;overflow:hidden}
+    .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+
+    /* TICKER */
+    .ticker{background:var(--ink);overflow:hidden;padding:13px 0}
+    .ticker-track{display:flex;white-space:nowrap;animation:ticker 36s linear infinite}
+    .ticker-item{display:inline-flex;align-items:center;gap:10px;padding:0 44px;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.2px}
+    .td{width:3px;height:3px;border-radius:50%;background:var(--orange);flex-shrink:0}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTION SHELLS */
+    .s-cream {background:var(--cream);     padding:var(--sec) 48px;border-bottom:1px solid var(--cream-line)}
+    .s-card  {background:var(--cream-card);padding:var(--sec) 48px;border-bottom:1px solid var(--cream-line)}
+    .s-ink   {background:var(--ink);       padding:var(--sec) 48px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .s-orange{background:var(--orange);    padding:var(--sec) 48px}
+    .s-dark  {background:#1A1410;          padding:var(--sec) 48px;border-bottom:1px solid rgba(255,255,255,.06)}
+
+    /* TYPOGRAPHY */
+    .eyebrow  {font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:var(--orange);margin-bottom:18px}
+    .eyebrow-w{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:rgba(255,255,255,.45);margin-bottom:18px}
+    .eyebrow-o{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:rgba(255,255,255,.55);margin-bottom:18px}
+    .h2  {font-family:var(--ff);font-weight:900;font-style:italic;font-size:clamp(34px,3.8vw,54px);line-height:.98;letter-spacing:-1.5px;color:var(--ink);text-wrap:balance}
+    .h2 em{font-style:normal;color:var(--orange)}
+    .h2-w{font-family:var(--ff);font-weight:900;font-style:italic;font-size:clamp(34px,3.8vw,54px);line-height:.98;letter-spacing:-1.5px;color:#fff;text-wrap:balance}
+    .h2-w em{font-style:normal;color:var(--orange)}
+    .h2-o{font-family:var(--ff);font-weight:900;font-style:italic;font-size:clamp(34px,4vw,56px);line-height:.98;letter-spacing:-1.5px;color:#fff;text-wrap:balance}
+    .body  {font-size:15px;line-height:1.75;color:var(--ink-soft);max-width:500px;text-wrap:pretty}
+    .body-w{font-size:15px;line-height:1.75;color:rgba(255,255,255,.5);max-width:500px;text-wrap:pretty}
+    .body-o{font-size:16px;line-height:1.75;color:rgba(255,255,255,.75);max-width:520px;text-wrap:pretty}
+    .two-col  {display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+    .two-col-c{align-items:center}
+    .section-head{margin-bottom:52px}
+
+    /* LIMITED BADGE */
+    .limited-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:8px 18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-top:28px}
+    .limited-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite}
+
+    /* WORLD MAP — Leaflet */
+    .map-section{background:var(--ink);padding:var(--sec) 48px;border-bottom:1px solid rgba(255,255,255,.06)}
+    #world-map{width:100%;height:660px;border-radius:var(--r-2xl);overflow:hidden;margin-top:52px;border:1px solid rgba(255,255,255,.07)}
+    .leaflet-container{background:#0D0B08!important}
+    .leaflet-control-attribution{font-size:9px!important;background:rgba(0,0,0,.5)!important;color:rgba(255,255,255,.2)!important}
+    .leaflet-control-attribution a{color:rgba(255,255,255,.3)!important}
+    .lf-marker{text-align:center;cursor:default}
+    .lf-pulse{width:12px;height:12px;border-radius:50%;background:var(--orange);margin:0 auto 5px;position:relative}
+    .lf-pulse::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--orange);opacity:.45;animation:mapPulse 2s ease-out infinite}
+    @keyframes mapPulse{0%{transform:scale(.8);opacity:.6}100%{transform:scale(2);opacity:0}}
+    .lf-count{font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:var(--orange);line-height:1;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+    .lf-label{font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.9);margin-top:2px}
+    /* Pin-based markers — dot always at exact lat/lng, label floats around it */
+    .lf-pin{position:relative;width:12px;height:12px}
+    .lf-tag{position:absolute;white-space:nowrap;display:flex;flex-direction:column;gap:2px}
+    .lf-tag-top{bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);text-align:center}
+    .lf-tag-left{right:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:right}
+    .lf-tag-right{left:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:left}
+    .map-more{text-align:center;margin-top:18px;font-size:12px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1.2px}
+    @media(max-width:1100px){#world-map{height:500px}}
+    @media(max-width:680px){#world-map{height:380px}}
+
+    /* 4 OPPORTUNITIES */
+    .opp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:52px}
+    .opp-card{border-radius:var(--r-xl);padding:40px 36px;position:relative;overflow:hidden}
+    .opp-card.light{background:var(--cream-card);border:1px solid var(--cream-line)}
+    .opp-card.dark {background:var(--ink)}
+    .opp-card.orange{background:var(--orange)}
+    .opp-num{font-family:var(--ff);font-weight:900;font-style:italic;font-size:80px;line-height:1;letter-spacing:-4px;color:rgba(0,0,0,.06);margin-bottom:8px}
+    .opp-card.dark .opp-num{color:rgba(255,255,255,.06)}
+    .opp-card.orange .opp-num{color:rgba(255,255,255,.12)}
+    .opp-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:var(--orange);margin-bottom:10px}
+    .opp-card.dark .opp-tag{color:var(--orange)}
+    .opp-card.orange .opp-tag{color:rgba(255,255,255,.6)}
+    .opp-card h3{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:12px;line-height:1.1}
+    .opp-card.dark h3{color:#fff}
+    .opp-card.orange h3{color:#fff}
+    .opp-card p{font-size:14px;line-height:1.72;color:var(--ink-soft)}
+    .opp-card.dark p{color:rgba(255,255,255,.5)}
+    .opp-card.orange p{color:rgba(255,255,255,.75)}
+    .opp-highlight{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--orange);background:var(--orange-pale);border:1px solid var(--orange-mid);padding:4px 12px;border-radius:var(--r-pill)}
+    .opp-card.dark .opp-highlight{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+    .opp-card.orange .opp-highlight{color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2)}
+
+    /* PROOF NUMBERS — stats strip */
+    .proof-strip{display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.07);border-radius:var(--r-xl);overflow:hidden;margin-top:52px}
+    .ps-item{flex:1;padding:28px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.07)}
+    .ps-item:last-child{border-right:none}
+    .ps-num{font-family:var(--ff);font-weight:900;font-size:clamp(26px,2.8vw,42px);color:#fff;letter-spacing:-1.5px;line-height:1;margin-bottom:6px}
+    .ps-num em{color:var(--orange);font-style:normal}
+    .ps-item.accent{background:var(--orange)}
+    .ps-item.accent .ps-num{color:#fff}
+    .ps-item.accent .ps-num em{color:rgba(255,255,255,.6)}
+    .ps-item.accent .ps-label{color:rgba(255,255,255,.75)}
+    .ps-label{font-size:11px;color:rgba(255,255,255,.35);font-weight:600;text-transform:uppercase;letter-spacing:1px;line-height:1.3}
+    @media(max-width:1100px){.proof-strip{flex-wrap:wrap}.ps-item{flex-basis:50%;border-bottom:1px solid rgba(255,255,255,.07)}}
+    @media(max-width:680px){.ps-item{flex-basis:100%}}
+
+    /* LINE CHART */
+    .linechart-wrap{margin-top:40px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-xl);padding:36px 36px 28px}
+    .lc-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+    .lc-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3)}
+    .lc-peak{font-size:12px;font-weight:700;color:var(--orange)}
+    .lc-svg-wrap{overflow:hidden;border-radius:4px}
+    .lc-svg{width:100%;display:block}
+    .lc-reveal{clip-path:inset(0 100% 0 0);transition:clip-path 2s cubic-bezier(.25,.1,.25,1)}
+    .lc-reveal.in{clip-path:inset(0 0% 0 0)}
+    .lc-pt{opacity:0;transform:scale(0);transform-origin:center;transition:opacity .3s ease,transform .3s ease}
+    .lc-pt.in{opacity:1;transform:scale(1)}
+    .chart-note{font-size:12px;color:rgba(255,255,255,.28);line-height:1.7;margin-top:20px;max-width:700px}
+
+    /* WHY NOW TIMELINE */
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:52px}
+    .tl-card{background:var(--cream-card);border:1px solid var(--cream-line);border-radius:var(--r-xl);padding:36px}
+    .tl-card.highlight{background:var(--orange)}
+    .tl-year{font-family:var(--ff);font-weight:900;font-size:48px;line-height:1;letter-spacing:-2px;color:var(--cream-line);margin-bottom:16px}
+    .tl-card.highlight .tl-year{color:rgba(255,255,255,.2)}
+    .tl-card h3{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:10px}
+    .tl-card.highlight h3{color:#fff}
+    .tl-card p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+    .tl-card.highlight p{color:rgba(255,255,255,.72)}
+
+    /* PARTNERSHIP MODEL */
+    .model-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin-top:52px;border:1px solid var(--cream-line);border-radius:var(--r-xl);overflow:hidden}
+    .model-col{padding:40px}
+    .model-col.partner{background:var(--cream-card)}
+    .model-col.ijooz{background:var(--orange)}
+    .model-col.plus{background:var(--cream-deep);display:flex;align-items:center;justify-content:center;padding:20px;border-left:1px solid var(--cream-line);border-right:1px solid var(--cream-line)}
+    .plus-sign{font-family:var(--ff);font-weight:900;font-size:40px;color:var(--orange)}
+    .model-col h3{font-size:22px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+    .model-col.ijooz h3{color:#fff}
+    .model-col .model-sub{font-size:14px;color:var(--ink-soft);margin-bottom:28px;font-weight:500}
+    .model-col.ijooz .model-sub{color:rgba(255,255,255,.6)}
+    .model-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .model-list li{font-size:15px;line-height:1.55;color:var(--ink-mid);display:flex;gap:12px;align-items:flex-start}
+    .model-list li::before{content:'→';color:var(--orange);font-weight:700;flex-shrink:0;margin-top:1px}
+    .model-col.ijooz .model-list li{color:rgba(255,255,255,.78)}
+    .model-col.ijooz .model-list li::before{color:rgba(255,255,255,.5)}
+
+    /* REVENUE CALCULATOR */
+    .calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:52px}
+    .calc-panel{background:var(--cream-card);border:1px solid var(--cream-line);border-radius:var(--r-2xl);padding:40px}
+    .calc-label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+    .calc-label span{font-weight:800;color:var(--orange);font-size:16px}
+    .calc-slider{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--cream-deep);outline:none;margin-bottom:28px;cursor:pointer}
+    .calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--orange);cursor:pointer;box-shadow:0 2px 8px rgba(239,104,32,.4)}
+    .calc-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--orange);cursor:pointer;border:none}
+    .calc-result{background:var(--ink);border-radius:var(--r-xl);padding:36px}
+    .calc-result-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .calc-result-row:last-child{border-bottom:none}
+    .calc-result-row .period{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35)}
+    .calc-result-row .amount{font-family:var(--ff);font-weight:800;font-size:24px;letter-spacing:-.5px;color:#fff}
+    .calc-result-row .amount em{font-style:normal;color:var(--orange)}
+    .calc-roi-bar{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07)}
+    .calc-roi-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.35);margin-bottom:10px}
+    .calc-roi-track{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+    .calc-roi-fill{height:100%;background:var(--orange);border-radius:3px;transition:width .4s ease}
+    .calc-roi-text{font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px;margin-top:10px}
+    .calc-roi-text em{color:var(--orange);font-style:normal}
+    .calc-note{font-size:11px;color:rgba(255,255,255,.3);margin-top:8px}
+    .calc-scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:14px}
+    .calc-scenario{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);padding:14px 12px;text-align:center}
+    .calc-scenario .sc-n{font-size:10px;color:rgba(255,255,255,.35);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+    .calc-scenario .sc-v{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.5px}
+    .calc-scenario .sc-v em{font-style:normal;color:var(--orange)}
+
+    /* WHY IJOOZ WINS */
+    .wins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:52px}
+    .win-card{border-radius:var(--r-xl);padding:32px 28px;border:1px solid var(--cream-line)}
+    .win-card:nth-child(odd){background:var(--cream-card)}
+    .win-card:nth-child(even){background:var(--cream)}
+    .win-num{font-family:var(--ff);font-weight:900;font-style:italic;font-size:52px;line-height:1;letter-spacing:-2px;color:var(--orange);margin-bottom:12px}
+    .win-card h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.2}
+    .win-card p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+
+    /* PRODUCT SPEC */
+    .spec-table{width:100%;border-collapse:collapse;margin-top:16px}
+    .spec-table tr{border-bottom:1px solid var(--cream-line)}
+    .spec-table tr:last-child{border-bottom:none}
+    .spec-table td{padding:13px 0;font-size:14px;line-height:1.5}
+    .spec-table td:first-child{font-weight:700;color:var(--ink);width:200px;padding-right:24px}
+    .spec-table td:last-child{color:var(--ink-soft)}
+
+    /* GALLERY */
+    .gallery-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:280px 280px;gap:var(--gap);margin-top:52px}
+    .gallery-item{border-radius:var(--r-xl);overflow:hidden;position:relative;background:rgba(255,255,255,.04)}
+    .gallery-item.tall{grid-row:span 2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .gallery-item:hover img{transform:scale(1.04)}
+    .gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:18px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.68));display:flex;flex-direction:column;gap:2px}
+    .gallery-caption .gc-loc{font-size:12px;font-weight:800;color:#fff;letter-spacing:.3px}
+    .gallery-caption .gc-tag{font-size:10px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px}
+    @media(max-width:1100px){.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery-item.tall{grid-row:span 1}.gallery-item{height:240px}}
+    @media(max-width:680px){.gallery-grid{grid-template-columns:1fr}.gallery-item{height:220px}}
+
+    /* TECH */
+    .tech-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:52px}
+    .tb-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);padding:28px}
+    .tb-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:var(--orange);margin-bottom:12px}
+    .tb-card h3{font-family:var(--ff);font-style:italic;font-weight:800;font-size:22px;line-height:1.05;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
+    .tb-card p{font-size:13px;line-height:1.72;color:rgba(255,255,255,.45)}
+
+    /* SUSTAINABILITY */
+    .sus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+    .sus-card{background:var(--orange-pale);border:1px solid var(--orange-mid);border-radius:var(--r-xl);padding:32px}
+    .sus-mark{font-family:var(--ff);font-style:italic;font-weight:900;font-size:40px;color:var(--orange);margin-bottom:12px;line-height:1}
+    .sus-card h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px}
+    .sus-card p{font-size:13px;line-height:1.72;color:var(--ink-soft)}
+
+    /* FAQ */
+    .faq-list{margin-top:48px;display:flex;flex-direction:column;border:1px solid var(--cream-line);border-radius:var(--r-xl);overflow:hidden}
+    .faq-item{border-bottom:1px solid var(--cream-line)}
+    .faq-item:last-child{border-bottom:none}
+    .faq-q{width:100%;background:none;border:none;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;font-family:var(--ff);font-size:15px;font-weight:700;color:var(--ink);transition:background .12s}
+    .faq-q:hover{background:var(--orange-pale)}
+    .faq-icon{width:24px;height:24px;border-radius:50%;background:var(--orange-pale);border:1px solid var(--orange-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+    .faq-icon svg{transition:transform .2s}
+    .faq-item.open .faq-icon{background:var(--orange)}
+    .faq-item.open .faq-icon svg{transform:rotate(45deg)}
+    .faq-a{display:none;padding:0 28px 22px;font-size:14px;line-height:1.75;color:var(--ink-soft);max-width:720px}
+    .faq-item.open .faq-a{display:block}
+
+    /* CTA */
+    .cta-inner{max-width:640px;margin:0 auto;text-align:center}
+    .cta-inner h2{margin-bottom:14px}
+    .cta-inner p{margin-bottom:32px}
+
+    /* FOOTER */
+    .footer{background:var(--ink);padding:64px 48px 36px}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .footer-logo{margin-bottom:12px}
+    .footer-logo img{height:22px;filter:brightness(0) invert(1);opacity:.8}
+    .footer-brand p{font-size:13px;line-height:1.75;color:rgba(255,255,255,.3);max-width:256px}
+    .footer-col h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;color:rgba(255,255,255,.22);margin-bottom:18px}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .footer-col a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;transition:color .12s}
+    .footer-col a:hover{color:rgba(255,255,255,.72)}
+    .footer-bot{display:flex;justify-content:space-between;align-items:center}
+    .footer-bot p{font-size:12px;color:rgba(255,255,255,.18)}
+    .socials{display:flex;gap:7px}
+    .social{width:30px;height:30px;border-radius:9999px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:11px;font-weight:700;color:rgba(255,255,255,.3);transition:border-color .12s,color .12s}
+    .social:hover{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
+
+    /* REVEAL */
+    .fu{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+    .fu.in{opacity:1;transform:translateY(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      :root{--sec:72px}
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-image{min-height:320px}
+      .hero-left{padding:56px 28px}
+      .two-col{grid-template-columns:1fr;gap:40px}
+      .opp-grid{grid-template-columns:1fr 1fr}
+      .proof-grid{grid-template-columns:1fr 1fr}
+      .wins-grid{grid-template-columns:1fr 1fr}
+      .timeline{grid-template-columns:1fr}
+      .model-grid{grid-template-columns:1fr;border-radius:var(--r-xl)}
+      .model-col.plus{display:none}
+      .tech-bento{grid-template-columns:1fr}
+      .calc-wrap{grid-template-columns:1fr}
+      .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+      .s-cream,.s-card,.s-ink,.s-orange,.s-dark,.map-section{padding:72px 28px}
+      .nav{padding:0 28px}
+    }
+    @media(max-width:680px){
+      .nav-links{display:none}
+      .opp-grid,.wins-grid,.sus-grid,.timeline{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:1fr 1fr}
+      .calc-scenarios{grid-template-columns:1fr 1fr}
+      .footer-top{grid-template-columns:1fr}
+      .footer-bot{flex-direction:column;gap:14px;text-align:center}
+      .s-cream,.s-card,.s-ink,.s-orange,.s-dark,.map-section{padding:52px 18px}
+      .nav{padding:0 18px}
+      .hero-left{padding:44px 18px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <img src="IJOOZ Logo.png" alt="IJOOZ" class="nav-logo">
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#opportunity">Opportunity</a>
+      <a href="#markets">Markets</a>
+      <a href="#revenue">Revenue</a>
+      <a href="#model">Partnership</a>
+      <a href="#deployments">Deployments</a>
+      <a href="#sustainability">Sustainability</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap" id="lw">
+        <button class="lang-btn" onclick="tl(event)">
+          <span id="lf">🇬🇧</span><span id="ln">EN</span>
+          <svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 3.5L5 7L8.5 3.5" stroke="#7A6E5C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="lang-drop">
+          <div class="lang-opt active" onclick="sl('en')">🇬🇧&nbsp; English</div>
+          <div class="lang-opt"        onclick="sl('ja')">🇯🇵&nbsp; 日本語</div>
+          <div class="lang-opt"        onclick="sl('id')">🇮🇩&nbsp; Bahasa Indonesia</div>
+          <div class="lang-opt"        onclick="sl('zh')">🇨🇳&nbsp; 中文</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-orange">Become a Partner</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      <span>Franchise Opportunity · 2026</span>
+    </div>
+    <h1 class="hero-h1">One area,<br>one partner.<br><em>First come,<br>first served.</em></h1>
+    <p class="hero-body">IJOOZ holds the world's No.&nbsp;1 market share in smart juicers. With 1,500 units in Singapore and 1,800 in Japan, our unmanned, freshly squeezed orange juice vending business is proven across Asia. We are now seeking exclusive regional franchise partners — one company, one territory.</p>
+    <div class="hero-ctas">
+      <a href="#opportunity" class="btn-ghost">Explore the Opportunity</a>
+      <a href="#contact" class="btn-orange">Become a Partner</a>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-n">170<em>M+</em></div>
+        <div class="hero-stat-l">Cups served</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">3,300<em>+</em></div>
+        <div class="hero-stat-l">Units worldwide</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">5–18<em>mo</em></div>
+        <div class="hero-stat-l">ROI per unit</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="Landing page image.jpg" alt="IJOOZ Smart Juicer machines in operation">
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-track" id="tt"></div></div>
+
+<!-- MARKETS MAP -->
+<section class="map-section" id="markets">
+  <p class="eyebrow-w">Key Markets</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2-w">Proven across <em>Asia's biggest markets</em></h2>
+    <p class="body-w">From Singapore's origins to Japan's rapid expansion — the IJOOZ model has been stress-tested in the world's most demanding urban environments.</p>
+  </div>
+  <div id="world-map" class="fu"></div>
+  <p class="map-more fu" style="transition-delay:.3s">More markets coming →</p>
+</section>
+
+<!-- 4 OPPORTUNITIES -->
+<section class="s-cream" id="opportunity">
+  <p class="eyebrow">The Franchise Opportunity</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">Not a reseller deal.<br><em>Exclusive territory rights.</em></h2>
+    <p class="body">This is the right to exclusively operate a proven, automated business — the same model that built 1,500 units in Singapore over 10 years and 1,800 units in Japan in under three. One partner. One territory. No competition from within.</p>
+  </div>
+  <div class="opp-grid">
+    <div class="opp-card light fu">
+      <div class="opp-num">01</div>
+      <div class="opp-tag">Exclusive Territory</div>
+      <h3>Your area, your business — protected.</h3>
+      <p>You secure the exclusive right to operate IJOOZ in your assigned territory. No other franchise partner can enter. Your investment compounds without interference as you grow your machine count.</p>
+      <span class="opp-highlight">First come, first served</span>
+    </div>
+    <div class="opp-card dark fu" style="transition-delay:.08s">
+      <div class="opp-num">02</div>
+      <div class="opp-tag">Joint Venture Path</div>
+      <h3>Prove it, then own a share of it.</h3>
+      <p>After a successful 20-machine pilot, IJOOZ evaluates forming a joint venture with top-performing partners. You move from operator to equity partner — sharing in the growth of the entire territory business.</p>
+      <span class="opp-highlight">Post-trial opportunity</span>
+    </div>
+    <div class="opp-card orange fu" style="transition-delay:.16s">
+      <div class="opp-num">03</div>
+      <div class="opp-tag">IPO Upside</div>
+      <h3>Get in before the public does.</h3>
+      <p>The IJOOZ Group is building toward a future public offering. Partners who establish themselves now position for the equity upside of a company with a global track record — before the market prices it in.</p>
+      <span class="opp-highlight">Early-mover advantage</span>
+    </div>
+    <div class="opp-card light fu" style="transition-delay:.24s">
+      <div class="opp-num">04</div>
+      <div class="opp-tag">ROI in 5–18 Months</div>
+      <h3>Every location is evaluated before you commit.</h3>
+      <p>IJOOZ conducts demand forecasting and footfall analysis on every proposed site. Based on live data from thousands of operating machines, partners recover investment in as little as 5 months — maximum 18.</p>
+      <span class="opp-highlight">Data-backed deployment</span>
+    </div>
+  </div>
+  <div class="limited-badge fu" style="transition-delay:.3s">
+    <span class="limited-dot"></span>
+    Limited — one partner per territory, allocated on a first-come, first-served basis
+  </div>
+</section>
+
+<!-- PROOF IN NUMBERS -->
+<section class="s-dark" id="proof">
+  <p class="eyebrow-w">Proof in Numbers</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2-w">The world's No.&nbsp;1 smart juicer.<br><em>The numbers are our manual.</em></h2>
+    <p class="body-w">170 million cups served in 10 years. Not a projection — a proven operational track record across every major market in Asia.</p>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="proof-strip fu">
+    <div class="ps-item"><div class="ps-num">2016</div><div class="ps-label">Founded in Singapore</div></div>
+    <div class="ps-item"><div class="ps-num">2,500<em>+</em></div><div class="ps-label">Units worldwide</div></div>
+    <div class="ps-item accent"><div class="ps-num">170<em>M</em></div><div class="ps-label">Cups served</div></div>
+    <div class="ps-item"><div class="ps-num">99.99<em>%</em></div><div class="ps-label">Uptime</div></div>
+    <div class="ps-item"><div class="ps-num">¥3<em>B</em></div><div class="ps-label">Annual sales, Japan 2026</div></div>
+  </div>
+
+  <!-- Line Chart -->
+  <div class="linechart-wrap fu" style="transition-delay:.1s">
+    <div class="lc-header">
+      <span class="lc-title">Japan Deployment — Units Installed</span>
+      <span class="lc-peak">1,800 units · 2025 H2</span>
+    </div>
+    <div class="lc-svg-wrap">
+      <svg class="lc-svg" viewBox="0 0 900 310" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="lcGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EF6820" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#EF6820" stop-opacity="0.02"/>
+          </linearGradient>
+          <clipPath id="lcClip"><rect id="lcClipRect" x="0" y="0" width="0" height="310"/></clipPath>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="80" y1="40"  x2="870" y2="40"  stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <line x1="80" y1="97"  x2="870" y2="97"  stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <line x1="80" y1="155" x2="870" y2="155" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <line x1="80" y1="212" x2="870" y2="212" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <line x1="80" y1="260" x2="870" y2="260" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+        <!-- Y labels -->
+        <text x="70" y="44"  text-anchor="end" fill="rgba(255,255,255,.25)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2,000</text>
+        <text x="70" y="101" text-anchor="end" fill="rgba(255,255,255,.25)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">1,500</text>
+        <text x="70" y="159" text-anchor="end" fill="rgba(255,255,255,.25)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">1,000</text>
+        <text x="70" y="216" text-anchor="end" fill="rgba(255,255,255,.25)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">500</text>
+        <text x="70" y="264" text-anchor="end" fill="rgba(255,255,255,.25)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">0</text>
+        <!-- Animated group (clip reveal left→right) -->
+        <g clip-path="url(#lcClip)">
+          <!-- Area fill -->
+          <path d="M 80,260 L 80,259 C 158,259 158,249 236,249 C 314,249 314,214 392,214 C 470,214 470,117 548,117 C 626,117 626,101 704,101 C 782,101 782,56 870,56 L 870,260 Z" fill="url(#lcGrad)"/>
+          <!-- Line -->
+          <path d="M 80,259 C 158,259 158,249 236,249 C 314,249 314,214 392,214 C 470,214 470,117 548,117 C 626,117 626,101 704,101 C 782,101 782,56 870,56" fill="none" stroke="#EF6820" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Data point circles (revealed separately) -->
+        <circle class="lc-pt" cx="80"  cy="259" r="5" fill="#EF6820" stroke="#1A1410" stroke-width="2"/>
+        <circle class="lc-pt" cx="236" cy="249" r="5" fill="#EF6820" stroke="#1A1410" stroke-width="2" style="transition-delay:.35s"/>
+        <circle class="lc-pt" cx="392" cy="214" r="5" fill="#EF6820" stroke="#1A1410" stroke-width="2" style="transition-delay:.6s"/>
+        <circle class="lc-pt" cx="548" cy="117" r="5" fill="#EF6820" stroke="#1A1410" stroke-width="2" style="transition-delay:.85s"/>
+        <circle class="lc-pt" cx="704" cy="101" r="5" fill="#EF6820" stroke="#1A1410" stroke-width="2" style="transition-delay:1.05s"/>
+        <circle class="lc-pt" cx="870" cy="56"  r="6" fill="#EF6820" stroke="#1A1410" stroke-width="2.5" style="transition-delay:1.25s"/>
+        <!-- Value labels -->
+        <text class="lc-pt" cx="80"  cy="259" x="80"  y="248" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Barlow,sans-serif" font-size="10" font-weight="700" style="transition-delay:.4s">8</text>
+        <text class="lc-pt" cx="236" cy="249" x="236" y="238" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Barlow,sans-serif" font-size="10" font-weight="700" style="transition-delay:.65s">100</text>
+        <text class="lc-pt" cx="392" cy="214" x="392" y="203" text-anchor="middle" fill="rgba(255,255,255,.5)" font-family="Barlow,sans-serif" font-size="10" font-weight="700" style="transition-delay:.9s">400</text>
+        <text class="lc-pt" cx="548" cy="117" x="548" y="106" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Barlow,sans-serif" font-size="10" font-weight="700" style="transition-delay:1.1s">1,260</text>
+        <text class="lc-pt" cx="704" cy="101" x="704" y="90"  text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Barlow,sans-serif" font-size="10" font-weight="700" style="transition-delay:1.3s">1,400</text>
+        <text class="lc-pt" cx="870" cy="56"  x="870" y="44"  text-anchor="middle" fill="#EF6820"              font-family="Barlow,sans-serif" font-size="11" font-weight="800" style="transition-delay:1.5s">1,800</text>
+        <!-- X axis labels -->
+        <text x="80"  y="282" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2023 H1</text>
+        <text x="236" y="282" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2023 H2</text>
+        <text x="392" y="282" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2024 H1</text>
+        <text x="548" y="282" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2024 H2</text>
+        <text x="704" y="282" text-anchor="middle" fill="rgba(255,255,255,.3)" font-family="Barlow,sans-serif" font-size="11" font-weight="600">2025 H1</text>
+        <text x="870" y="282" text-anchor="middle" fill="rgba(255,255,255,.45)" font-family="Barlow,sans-serif" font-size="11" font-weight="700">2025 H2</text>
+      </svg>
+    </div>
+    <p class="chart-note">Launched in Japan with 8 units in April 2023. Reached 1,800 units in under three years. Annual sales in Japan alone reached ¥3 billion (2026). Recognised by Funai Research Institute's "10 Billion Yen Enterprise Project" as a company with sales exceeding ¥2 billion (February 2026).</p>
+  </div>
+</section>
+
+<!-- WHY NOW TIMELINE -->
+<section class="s-cream">
+  <p class="eyebrow">Why Now</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">A decade of proof.<br><em>Now it's your turn.</em></h2>
+    <p class="body">The infrastructure is built. The technology is proven. The markets are open. Franchise partners joining in 2026 are entering at exactly the right moment — before saturation, after de-risking.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-card fu">
+      <div class="tl-year">2016</div>
+      <h3>Founded in Singapore</h3>
+      <p>IJOOZ launched as a food robotics company — combining in-house R&D, manufacturing, and proprietary software into a single, fully autonomous juicing system.</p>
+    </div>
+    <div class="tl-card fu" style="transition-delay:.1s">
+      <div class="tl-year">2023</div>
+      <h3>Japan launch — a decade of proof behind it</h3>
+      <p>The first unit landed in Japan in April 2023, backed by 7 years of operational data. The global market share in smart juicers was already established before a single Japanese unit was sold.</p>
+    </div>
+    <div class="tl-card highlight fu" style="transition-delay:.2s">
+      <div class="tl-year">2026</div>
+      <h3>Full-scale franchise program launches</h3>
+      <p>With 2,500+ machines and 10 years of data across every climate, culture, and location type — IJOOZ is now opening exclusive regional franchise rights. This window will not stay open.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIP MODEL -->
+<section class="s-card" id="model">
+  <p class="eyebrow">The Partnership Model</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">You bring the territory.<br><em>We bring everything else.</em></h2>
+    <p class="body">This is a complete operating system — not equipment sales. IJOOZ licenses the full stack: product, supply chain, monitoring, training, and brand. Your role is market development and capital deployment.</p>
+  </div>
+  <div class="model-grid fu">
+    <div class="model-col partner">
+      <h3>Partner</h3>
+      <p class="model-sub">What you bring to the table</p>
+      <ul class="model-list">
+        <li>Develop and secure installation locations in your assigned territory</li>
+        <li>Provide initial investment and working capital per unit</li>
+        <li>Build relationships with local landlords, operators, and government bodies</li>
+        <li>Commit to growth targets within your exclusive area</li>
+        <li>Operate under IJOOZ brand standards and quality protocols</li>
+      </ul>
+    </div>
+    <div class="model-col plus">
+      <div class="plus-sign">+</div>
+    </div>
+    <div class="model-col ijooz">
+      <h3>IJOOZ</h3>
+      <p class="model-sub">What we deliver to you</p>
+      <ul class="model-list">
+        <li>Vending machine unit and complete orange supply chain</li>
+        <li>Location evaluation, demand forecasting, and site approval</li>
+        <li>Installation, delivery, and regulatory compliance support</li>
+        <li>24/7 IoT remote monitoring across your entire fleet</li>
+        <li>Operations manual, training program, and ongoing support</li>
+        <li>Cashless payment infrastructure and customer call centre</li>
+        <li>Brand, marketing, and PR activation</li>
+        <li>10 years of operational data from 3,300+ machines globally</li>
+        <li>Path to joint venture and future IPO participation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE CALCULATOR -->
+<section class="s-cream" id="revenue">
+  <p class="eyebrow">Revenue Simulation</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">One unit.<br><em>$25,550 annual revenue.</em></h2>
+    <p class="body">Based on the average daily cup count across operating machines in Japan. Scale to 50 machines and you are running a $1.27M business. Use the calculator to model your own scenario.</p>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-panel fu">
+      <div class="calc-label">Number of Machines <span id="c-machines-val">10</span></div>
+      <input class="calc-slider" type="range" id="c-machines" min="1" max="100" value="10" oninput="calcUpdate()">
+      <div class="calc-label">Cups per Machine, per Day <span id="c-cups-val">30</span></div>
+      <input class="calc-slider" type="range" id="c-cups" min="20" max="80" value="30" oninput="calcUpdate()">
+      <div class="calc-label">Price per Cup (USD) <span id="c-price-val">$2.40</span></div>
+      <input class="calc-slider" type="range" id="c-price" min="150" max="450" value="240" step="5" oninput="calcUpdate()">
+      <div style="margin-top:8px;padding:16px;background:var(--orange-pale);border:1px solid var(--orange-mid);border-radius:var(--r-lg)">
+        <p style="font-size:12px;color:var(--ink-soft);line-height:1.65">Standard scenario: 30 cups × $2.40 × 365 days = $26,280 per unit annually. ROI of 5–18 months per unit is a reference range based on equipment and location conditions. Actual results vary.</p>
+      </div>
+    </div>
+    <div class="fu" style="transition-delay:.1s">
+      <div class="calc-result">
+        <div class="calc-result-row"><span class="period">Daily</span><span class="amount" id="c-daily">$<em>720</em></span></div>
+        <div class="calc-result-row"><span class="period">Monthly</span><span class="amount" id="c-monthly">$<em>21.6K</em></span></div>
+        <div class="calc-result-row"><span class="period">Annual</span><span class="amount" id="c-annual">$<em>262.8K</em></span></div>
+        <div class="calc-roi-bar">
+          <div class="calc-roi-label">Estimated Payback Period</div>
+          <div class="calc-roi-track"><div class="calc-roi-fill" id="c-roi-fill" style="width:50%"></div></div>
+          <div class="calc-roi-text" id="c-roi-text">~<em>6</em> months</div>
+          <div class="calc-note">Based on approx. $17,000 machine cost per unit</div>
+        </div>
+      </div>
+      <div class="calc-scenarios">
+        <div class="calc-scenario"><div class="sc-n">1 unit</div><div class="sc-v" id="sc-1">$<em>26.3K</em></div></div>
+        <div class="calc-scenario"><div class="sc-n">10 units</div><div class="sc-v" id="sc-10">$<em>263K</em></div></div>
+        <div class="calc-scenario"><div class="sc-n">50 units</div><div class="sc-v" id="sc-50">$<em>1.31M</em></div></div>
+        <div class="calc-scenario"><div class="sc-n">100 units</div><div class="sc-v" id="sc-100">$<em>2.63M</em></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IJOOZ WINS -->
+<section class="s-card">
+  <p class="eyebrow">Why IJOOZ Wins</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">Four reasons <em>no one can copy this.</em></h2>
+    <p class="body">At the intersection of unmanned operation, fresh juicing, and full automation — there is virtually no competition. IJOOZ does not compete in a category. It defines one.</p>
+  </div>
+  <div class="wins-grid">
+    <div class="win-card fu">
+      <div class="win-num">01</div>
+      <h3>100% fresh. Zero sugar. Zero water.</h3>
+      <p>Made with four whole oranges — no additives, no pesticides, no concentrates. A rare beverage category powered entirely by the ingredient itself.</p>
+    </div>
+    <div class="win-card fu" style="transition-delay:.08s">
+      <div class="win-num">02</div>
+      <h3>280ml for ¥350 — 30% below market.</h3>
+      <p>A 40% larger serving at 30% below competitor pricing. The combination of volume and price creates the "one more glass" behaviour that drives repeat visits.</p>
+    </div>
+    <div class="win-card fu" style="transition-delay:.16s">
+      <div class="win-num">03</div>
+      <h3>24/7 × 99.99% — fully unmanned.</h3>
+      <p>IoT remote monitoring enables operating rates and efficiency that no manned store can match. Real-time visibility of every machine in your fleet, from your phone.</p>
+    </div>
+    <div class="win-card fu" style="transition-delay:.24s">
+      <div class="win-num">04</div>
+      <h3>A blue ocean with no competition.</h3>
+      <p>There is no competitor operating at this intersection of freshness, automation, and scale. IJOOZ holds global No.&nbsp;1 market share in smart juicers — and has held it for a decade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REAL DEPLOYMENTS -->
+<section class="s-ink" id="deployments">
+  <p class="eyebrow-w">Real Deployments</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2-w">Not a concept.<br><em>Already in the field.</em></h2>
+    <p class="body-w">From Tama Monorail to the shadow of Tokyo Tower — IJOOZ machines are operating in Japan's most iconic, high-footfall locations. This is what your territory could look like.</p>
+  </div>
+  <div class="gallery-grid">
+    <!-- Tall: Tama Monorail full store — col 1, spans 2 rows -->
+    <div class="gallery-item tall fu">
+      <img src="Tama-Monorail电车站整店-正视图0000.jpg" alt="IJOOZ full store at Tama Monorail Station, Tokyo" loading="lazy">
+      <div class="gallery-caption">
+        <span class="gc-loc">Tama Monorail Station</span>
+        <span class="gc-tag">Tokyo, Japan · Full Store Installation</span>
+      </div>
+    </div>
+    <!-- Tokyo Tower -->
+    <div class="gallery-item fu" style="transition-delay:.08s">
+      <img src="Tokyo Tower.jpg" alt="IJOOZ machine at Tokyo Tower" loading="lazy">
+      <div class="gallery-caption">
+        <span class="gc-loc">Tokyo Tower</span>
+        <span class="gc-tag">Tokyo, Japan · Landmark Location</span>
+      </div>
+    </div>
+    <!-- Asakusa Temple -->
+    <div class="gallery-item fu" style="transition-delay:.12s">
+      <img src="浅草寺雷门贴纸--效果图 (1).jpg" alt="IJOOZ at Asakusa Kaminarimon, Tokyo" loading="lazy">
+      <div class="gallery-caption">
+        <span class="gc-loc">Asakusa Kaminarimon</span>
+        <span class="gc-tag">Tokyo, Japan · Tourism Precinct</span>
+      </div>
+    </div>
+    <!-- 75-degree flagship -->
+    <div class="gallery-item fu" style="transition-delay:.16s">
+      <img src="形象店-场景75度视图.jpg" alt="IJOOZ flagship store scene" loading="lazy">
+      <div class="gallery-caption">
+        <span class="gc-loc">Flagship Installation</span>
+        <span class="gc-tag">Japan · Shopping Centre Format</span>
+      </div>
+    </div>
+    <!-- 3F store -->
+    <div class="gallery-item fu" style="transition-delay:.2s">
+      <img src="中文版--三楼店铺0000.jpg" alt="IJOOZ Level 3 store" loading="lazy">
+      <div class="gallery-caption">
+        <span class="gc-loc">Level 3 Store Format</span>
+        <span class="gc-tag">Japan · Multi-Level Retail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="s-ink" id="technology">
+  <p class="eyebrow-w">The Technology</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2-w">IoT × Food Robotics.<br><em>Proprietary end-to-end.</em></h2>
+    <p class="body-w">Every component — machine vision, robotic press, cloud telemetry — was built in-house. No off-the-shelf parts. No licensing from third parties. This is what eight years of R&D looks like.</p>
+  </div>
+  <div class="tech-bento">
+    <div class="tb-card fu">
+      <p class="tb-tag">Machine Vision</p>
+      <h3>Sees every orange before it's squeezed</h3>
+      <p>AI scans each fruit for size, ripeness, and quality before selection. Rejects substandard oranges automatically. Minimises waste and maximises yield per filling.</p>
+    </div>
+    <div class="tb-card fu" style="transition-delay:.08s">
+      <p class="tb-tag">Robotics</p>
+      <h3>Precision mechanics at scale</h3>
+      <p>Custom robotic arms complete thousands of squeeze cycles daily with consistent force and minimal wear. One cup in 45–70 seconds. Designed for 365-day continuous operation.</p>
+    </div>
+    <div class="tb-card fu" style="transition-delay:.16s">
+      <p class="tb-tag">AIoT Platform</p>
+      <h3>Every machine. Real time.</h3>
+      <p>Live telemetry feeds inventory, sales, temperature, and equipment status to the cloud. Automated alerts. Predictive maintenance. Full fleet visibility from a single dashboard.</p>
+    </div>
+  </div>
+  <!-- Product Spec -->
+  <div class="fu" style="transition-delay:.1s;margin-top:40px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-xl);padding:36px">
+    <p class="tb-tag" style="margin-bottom:20px">Machine Specifications</p>
+    <table class="spec-table" style="--cream-line:rgba(255,255,255,.08)">
+      <tr><td style="color:rgba(255,255,255,.6)">Dimensions</td><td style="color:rgba(255,255,255,.35)">W124.4 × D89 × H195 cm</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Power</td><td style="color:rgba(255,255,255,.35)">100V · 12A</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Orange capacity</td><td style="color:rgba(255,255,255,.35)">500–600 pieces (approx. 100kg)</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Cups per fill</td><td style="color:rgba(255,255,255,.35)">Approx. 150–220 cups</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Serving time</td><td style="color:rgba(255,255,255,.35)">45–70 seconds per cup</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Internal temp</td><td style="color:rgba(255,255,255,.35)">0–9°C</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Display</td><td style="color:rgba(255,255,255,.35)">22-inch touchscreen</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Payment</td><td style="color:rgba(255,255,255,.35)">Cash + Cashless (NFC, QR, card)</td></tr>
+      <tr><td style="color:rgba(255,255,255,.6)">Weight</td><td style="color:rgba(255,255,255,.35)">Main unit 550kg (total 680kg)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="s-cream" id="sustainability">
+  <p class="eyebrow">Sustainability</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">Nothing is wasted.<br><em>Everything is repurposed.</em></h2>
+    <p class="body">IJOOZ produces 10% less orange waste than the market average through software-optimised squeezing. Every part of the fruit is used — peel, pulp, and all.</p>
+  </div>
+  <div class="sus-grid">
+    <div class="sus-card fu"><div class="sus-mark">◯</div><h3>Essential Oils</h3><p>Peel waste cold-pressed to extract natural essential oils for cosmetics and aromatherapy.</p></div>
+    <div class="sus-card fu" style="transition-delay:.08s"><div class="sus-mark">◉</div><h3>Natural Cleaners</h3><p>Citrus compounds converted into plant-based cleaning solutions — replacing synthetic chemicals.</p></div>
+    <div class="sus-card fu" style="transition-delay:.16s"><div class="sus-mark">●</div><h3>Animal Feed</h3><p>Spent pulp dried and repurposed as high-fibre livestock feed — closing the citrus waste loop.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s-card" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <div class="two-col two-col-c section-head">
+    <h2 class="h2">Common <em>questions</em></h2>
+    <p class="body">Everything you need to know before your first machine is deployed.</p>
+  </div>
+  <div class="faq-list fu">
+    <div class="faq-item open">
+      <button class="faq-q" onclick="faqToggle(this)">How much does it cost to get started?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">Machine cost is approximately ¥2.5M per unit (varies by market). Financing is available for qualified partners. Volume discounts apply for orders of 10+ units. IJOOZ also conducts free location evaluation and demand forecasting before any commitment.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">Do I need technical knowledge to operate?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">No. Machines are fully autonomous with 24/7 IoT remote monitoring. Your primary operational task is restocking oranges when notified — typically every 1–2 days depending on volume. IJOOZ handles installation, technical support, and maintenance.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">What locations perform best?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">High-footfall transit locations consistently outperform. Top units are in international airports, major train stations, shopping malls, hospital lobbies, and universities. In Japan, top daily records exceed 800 cups per day at single locations. IJOOZ analyses footfall data for every proposed site before approval.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">Is the territory exclusive?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">Yes. Once territory rights are allocated to a partner, they will not be offered to any other company. Territory size is negotiated based on deployment scale and commitment. Several major markets are still available — but this is strictly first come, first served.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">What is the path to a joint venture?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">Following a successful 20-machine trial, IJOOZ evaluates forming a joint venture with the partner — moving from a franchise arrangement to shared equity in the territory operation. Joint venture partners also gain visibility to IJOOZ's future IPO pathway.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faqToggle(this)">Where do the oranges come from?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+      <p class="faq-a">IJOOZ sources Valencia and Navel oranges directly from contracted farms globally — selected for the season's best. In Japan, every batch is washed, dried, and visually inspected at a dedicated factory before delivery. Machine vision performs a final quality check at point of use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="s-orange" id="contact">
+  <div class="cta-inner">
+    <p class="eyebrow-o">Limited Availability</p>
+    <h2 class="h2-o">One partner per territory.<br>Is yours still available?</h2>
+    <p class="body-o" style="margin:16px auto 36px;text-align:center">Territory rights are allocated on a first-come, first-served basis. Contact our team to check availability in your market and receive a tailored franchise overview.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="mailto:contact@ijooz.com" class="btn-cream-lg">Get in touch →</a>
+      <a href="#opportunity" class="btn-ghost-w">Review the opportunity</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="IJOOZ Logo.png" alt="IJOOZ"></div>
+      <p>The world's No.&nbsp;1 smart juicer. Freshly squeezed, everywhere, every time. Powered by AIoT.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Opportunity</h4>
+      <ul>
+        <li><a href="#opportunity">Franchise Overview</a></li>
+        <li><a href="#model">Partnership Model</a></li>
+        <li><a href="#revenue">Revenue Simulation</a></li>
+        <li><a href="#markets">Key Markets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#proof">Proof in Numbers</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#sustainability">Sustainability</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+6587789916">+65 8778 9916</a></li>
+        <li><a href="mailto:contact@ijooz.com">contact@ijooz.com</a></li>
+        <li><a href="#contact">Singapore HQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <p>© 2025 IJOOZ Technology Pte. Ltd. All rights reserved.</p>
+    <div class="socials">
+      <a href="#" class="social">in</a>
+      <a href="#" class="social">fb</a>
+      <a href="#" class="social">ig</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Lang */
+const LM={en:{f:'🇬🇧',c:'EN'},ja:{f:'🇯🇵',c:'JP'},id:{f:'🇮🇩',c:'ID'},zh:{f:'🇨🇳',c:'ZH'}};
+let al='en';
+function tl(e){e.stopPropagation();document.getElementById('lw').classList.toggle('open')}
+function sl(lang){
+  al=lang;const m=LM[lang];
+  document.getElementById('lf').textContent=m.f;
+  document.getElementById('ln').textContent=m.c;
+  document.querySelectorAll('.lang-opt').forEach((el,i)=>{el.classList.toggle('active',['en','ja','id','zh'][i]===lang)});
+  document.getElementById('lw').classList.remove('open');
+}
+document.addEventListener('click',()=>document.getElementById('lw').classList.remove('open'));
+
+/* Ticker */
+const ITEMS=['World No.1 Smart Juicer','1,500 Units in Singapore','1,800 Units in Japan','170M+ Cups Served','99.99% Uptime','ROI in 5–18 Months','One Partner Per Territory','Franchise Opportunity 2026'];
+const tr=document.getElementById('tt');
+tr.innerHTML=(ITEMS.map(s=>`<span class="ticker-item"><span class="td"></span>${s}</span>`).join('')).repeat(2);
+
+/* Revenue Calculator — USD */
+function fmtD(n){
+  if(n>=1000000000)return '$<em>'+(n/1000000000).toFixed(2)+'B</em>';
+  if(n>=1000000)   return '$<em>'+(n/1000000).toFixed(2)+'M</em>';
+  if(n>=1000)      return '$<em>'+(n/1000).toFixed(1)+'K</em>';
+  return '$<em>'+Math.round(n).toLocaleString()+'</em>';
+}
+function calcUpdate(){
+  const machines=+document.getElementById('c-machines').value;
+  const cups    =+document.getElementById('c-cups').value;
+  const priceRaw=+document.getElementById('c-price').value; /* in cents *10: 150=1.50 */
+  const price   =priceRaw/100;
+  document.getElementById('c-machines-val').textContent=machines;
+  document.getElementById('c-cups-val').textContent=cups;
+  document.getElementById('c-price-val').textContent='$'+price.toFixed(2);
+  const daily  =machines*cups*price;
+  const monthly=daily*30;
+  const annual =daily*365;
+  document.getElementById('c-daily').innerHTML  =fmtD(daily);
+  document.getElementById('c-monthly').innerHTML=fmtD(monthly);
+  document.getElementById('c-annual').innerHTML =fmtD(annual);
+  const costPerUnit=17000;
+  const total=costPerUnit*machines;
+  const months=total/monthly;
+  const pct=Math.min(100,Math.max(5,(18/months)*100));
+  document.getElementById('c-roi-fill').style.width=pct+'%';
+  const mo=Math.round(months*10)/10;
+  document.getElementById('c-roi-text').innerHTML='~<em>'+mo+'</em> month'+(mo!==1?'s':'');
+  const singleAnnual=cups*price*365;
+  document.getElementById('sc-1').innerHTML  =fmtD(singleAnnual);
+  document.getElementById('sc-10').innerHTML =fmtD(singleAnnual*10);
+  document.getElementById('sc-50').innerHTML =fmtD(singleAnnual*50);
+  document.getElementById('sc-100').innerHTML=fmtD(singleAnnual*100);
+}
+calcUpdate();
+
+/* FAQ */
+function faqToggle(btn){
+  const item=btn.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* Scroll reveal */
+const ob=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      ob.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+document.querySelectorAll('.fu').forEach(el=>ob.observe(el));
+
+/* Line chart animation */
+const lcWrap=document.querySelector('.linechart-wrap');
+if(lcWrap){
+  const lcOb=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){
+      /* Animate clip rect width 0 → 900 */
+      const cr=document.getElementById('lcClipRect');
+      if(cr){
+        cr.setAttribute('width','0');
+        let start=null;
+        const dur=2000;
+        function step(ts){
+          if(!start)start=ts;
+          const p=Math.min(1,(ts-start)/dur);
+          const ease=p<0.5?2*p*p:(1-Math.pow(-2*p+2,2)/2);
+          cr.setAttribute('width',String(ease*920));
+          if(p<1)requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      /* Staggered data point reveal */
+      document.querySelectorAll('.lc-pt').forEach(pt=>pt.classList.add('in'));
+      lcOb.disconnect();
+    }
+  },{threshold:0.2});
+  lcOb.observe(lcWrap);
+}
+
+/* Leaflet map */
+document.addEventListener('DOMContentLoaded',function(){
+  if(typeof L==='undefined')return;
+  /* zoom:4 + center [17,118] keeps Japan (36°N) and Indonesia (-6°N) both within the 660px frame */
+  const map=L.map('world-map',{
+    center:[17,118],zoom:4,
+    zoomControl:false,scrollWheelZoom:false,
+    dragging:false,touchZoom:false,
+    doubleClickZoom:false,boxZoom:false,
+    keyboard:false,attributionControl:true
+  });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
+    subdomains:'abcd',maxZoom:20,
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'
+  }).addTo(map);
+  /* iconAnchor:[6,6] pins the centre of the 12px pulse dot exactly on the lat/lng for every marker.
+     The label floats as an absolutely-positioned element around the dot:
+       top   = above (default)
+       left  = label fans west  → Malaysia, which sits NW of Singapore
+       right = label fans east  → Singapore, which sits SE of Malaysia            */
+  const locs=[
+    {name:'Japan',     count:'1,800', lat:36.2,  lng:138.3,  tag:'top'},
+    {name:'Hong Kong', count:'50',    lat:22.32, lng:114.18, tag:'top'},
+    {name:'Malaysia',  count:'50',    lat:3.15,  lng:101.7,  tag:'left'},
+    {name:'Singapore', count:'1,500', lat:1.35,  lng:103.82, tag:'right'},
+    {name:'Indonesia', count:'200',   lat:-6.2,  lng:106.82, tag:'top'},
+  ];
+  locs.forEach(function(loc){
+    var html='<div class="lf-pin"><div class="lf-pulse"></div><div class="lf-tag lf-tag-'+loc.tag+'"><div class="lf-count">'+loc.count+'</div><div class="lf-label">'+loc.name+'</div></div></div>';
+    var icon=L.divIcon({className:'',html:html,iconAnchor:[6,6]});
+    L.marker([loc.lat,loc.lng],{icon:icon}).addTo(map);
+  });
+});
+</script>
+</body>
+</html>
